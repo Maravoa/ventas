@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudaderas</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #eef2ff, #ffffff);
+    overflow-x: hidden;
+    position: relative;
+}
+h1 {
+    text-align: center;
+    color: #1d4ed8;
+    padding: 20px;
+    font-size: 32px;
+    position: relative;
+    z-index: 1;
+}
+.seccion {
+    text-align: center;
+    font-size: 22px;
+    margin: 10px auto 0;
+    color: #374151;
+}
+.filtros {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 0 auto 8px;
+}
+.filtro-btn {
+    padding: 8px 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9999px;
+    background: #ffffff;
+    color: #111827;
+    cursor: pointer;
+    font-weight: 600;
+}
+.filtro-btn.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+}
+.oculto { display: none; }
+.catalogo {
+    max-width: 1100px;
+    margin: 24px auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+    justify-items: center;
+    justify-content: center;
+    place-content: center;
+}
+.producto {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    background: rgba(255,255,255,0.98);
+    padding: 18px;
+    border-radius: 10px; /* más delgado */
+    border: 1px solid #e5e7eb; /* borde fino elegante */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.08); /* sombra más ligera */
+    transition: 0.25s;
+    overflow: hidden;
+}
+.producto:hover {
+    transform: scale(1.02);
+}
+.producto img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 6px; /* menos redondo */
+    background: #f3f4f6;
+    display: block;
+    margin: 0 auto 10px;
+}
+input {
+    width: 90px;
+    padding: 7px;
+    margin: 10px 0;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+button {
+    padding: 9px 16px;
+    background: linear-gradient(45deg, #2563eb, #60a5fa);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+button:hover {
+    transform: scale(1.05);
+}
+header {
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #1f2937, #111827);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.brand {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+}
+.brand-left { justify-self: start; }
+.brand-center { justify-self: center; }
+.brand-right { justify-self: end; }
+.sub-brand {
+    font-size: 32px;
+    font-weight: 600;
+    color: #d1d5db;
+}
+.toolbar {
+    max-width: 1000px;
+    margin: 10px auto 6px;
+    padding: 0 12px 10px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.btn {
+    padding: 10px 18px;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    flex: 0 0 auto;
+    font-size: 15px;
+}
+.logo {
+    width: 120px;
+    height: 120px;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+}
+.footer {
+    margin-top: 18px;
+    background: #111827;
+    color: #ffffff;
+    text-align: center;
+    padding: 16px;
+}
+.social {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.social-link {
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #374151;
+    border-radius: 9999px;
+    padding: 8px 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-left"><img id="brand-logo" class="logo" src="logo/logo.jpg" alt="Logo" onerror="this.style.display='none';"></div>
+    <div class="brand-center sub-brand">Solo Chiclayo</div>
+    <div class="brand-right"></div>
+  </div>
+</header>
+<div class="toolbar">
+  <a class="btn" href="index.html?cat=todos">Todos</a>
+  <a class="btn" href="index.html?cat=marcianos">Marcianos</a>
+  <a class="btn" href="index.html?cat=postres">Postres</a>
+  <a class="btn" href="index.html?cat=pulseras">Pulseras</a>
+  <a class="btn" href="index.html?cat=sudaderas">Sudaderas</a>
+  <a class="btn" href="index.html?cat=gelatinas">Gelatinas</a>
+  <a class="btn" href="index.html?cat=chocotejas">Chocotejas</a>
+  <a class="btn" href="index.html?cat=suspiros">Suspiros</a>
+</div>
+<div id="modal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.25);max-width:720px;width:90%;max-height:80vh;overflow:auto;position:relative;">
+    <button id="modalClose" style="position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid #e5e7eb;border-radius:9999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;font-size:18px;line-height:34px;color:#111827;font-weight:700;text-align:center;z-index:2;">×</button>
+    <img id="modalImg" src="" style="width:100%;display:block;max-height:55vh;object-fit:contain;background:#f3f4f6;">
+    <div style="padding:14px 16px 18px;">
+      <div id="modalTitle" style="font-size:18px;font-weight:700;margin-bottom:6px;"></div>
+      <div id="modalDesc" style="font-size:14px;color:#4b5563;"></div>
+    </div>
+  </div>
+</div>
+<h1>Sudaderas</h1>
+<div class="filtros">
+  <button id="btn-hombres" class="filtro-btn active" onclick="setFiltro('hombres')">Hombres</button>
+  <button id="btn-mujeres" class="filtro-btn" onclick="setFiltro('mujeres')">Mujeres</button>
+</div>
+
+<section id="grupo-hombres">
+  <h2 class="seccion">Hombres</h2>
+  <main class="catalogo">
+    <div class="producto">
+        <img src="sudaderas/hombres/n1.jpeg" alt="Naruto 1">
+        <p><strong>Naruto 1</strong></p>
+        <input type="number" id="n1" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Naruto 1','n1')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/n2.jpeg" alt="Naruto 2">
+        <p><strong>Naruto 2</strong></p>
+        <input type="number" id="n2" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Naruto 2','n2')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/n3.jpeg" alt="Naruto 3">
+        <p><strong>Naruto 3</strong></p>
+        <input type="number" id="n3" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Naruto 3','n3')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/n4.jpeg" alt="Naruto 4">
+        <p><strong>Naruto 4</strong></p>
+        <input type="number" id="n4" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Naruto 4','n4')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/D1.jpeg" alt="Death Note 1">
+        <p><strong>Death Note 1</strong></p>
+        <input type="number" id="d1" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Death Note 1','d1')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/D2.jpeg" alt="Death Note 2">
+        <p><strong>Death Note 2</strong></p>
+        <input type="number" id="d2" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Death Note 2','d2')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/D3.jpeg" alt="Death Note 3">
+        <p><strong>Death Note 3</strong></p>
+        <input type="number" id="d3" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Death Note 3','d3')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/hombres/D4.jpeg" alt="Death Note 4">
+        <p><strong>Death Note 4</strong></p>
+        <input type="number" id="d4" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Death Note 4','d4')">Pedir</button>
+    </div>
+  </main>
+</section>
+
+<section id="grupo-mujeres" class="oculto">
+  <h2 class="seccion">Mujeres</h2>
+  <main class="catalogo">
+    <div class="producto">
+        <img src="sudaderas/mujeres/M.jpeg" alt="Modelo M">
+        <p><strong>Modelo M</strong></p>
+        <input type="number" id="m" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M','m')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M2.jpeg" alt="Modelo M2">
+        <p><strong>Modelo M2</strong></p>
+        <input type="number" id="m2" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M2','m2')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M3.jpeg" alt="Modelo M3">
+        <p><strong>Modelo M3</strong></p>
+        <input type="number" id="m3" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M3','m3')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M4.jpeg" alt="Modelo M4">
+        <p><strong>Modelo M4</strong></p>
+        <input type="number" id="m4" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M4','m4')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M5.jpeg" alt="Modelo M5">
+        <p><strong>Modelo M5</strong></p>
+        <input type="number" id="m5" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M5','m5')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M6.jpeg" alt="Modelo M6">
+        <p><strong>Modelo M6</strong></p>
+        <input type="number" id="m6" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M6','m6')">Pedir</button>
+    </div>
+    <div class="producto">
+        <img src="sudaderas/mujeres/M7.jpeg" alt="Modelo M7">
+        <p><strong>Modelo M7</strong></p>
+        <input type="number" id="m7" placeholder="Mínimo 1" min="1">
+        <button onclick="enviarPedido('Sudadera Modelo M7','m7')">Pedir</button>
+    </div>
+  </main>
+</section>
+
+<script>
+function enviarPedido(modelo, inputId) {
+    var cantidad = parseInt(document.getElementById(inputId).value);
+    if (isNaN(cantidad) || cantidad < 20) {
+        alert("El pedido mínimo es 20 unidades por modelo");
+        return;
+    }
+    var mensaje = "Hola quiero pedir " + cantidad + " " + modelo;
+    var url = "https://wa.me/51967226861?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+function setFiltro(tipo) {
+    var gh = document.getElementById('grupo-hombres');
+    var gm = document.getElementById('grupo-mujeres');
+    if (tipo === 'hombres') {
+        gh.classList.remove('oculto');
+        gm.classList.add('oculto');
+    } else {
+        gm.classList.remove('oculto');
+        gh.classList.add('oculto');
+    }
+    var btns = document.querySelectorAll('.filtro-btn');
+    btns.forEach(function(b){ b.classList.remove('active'); });
+    document.getElementById('btn-' + tipo).classList.add('active');
+}
+var modal=document.getElementById('modal');
+var modalImg=document.getElementById('modalImg');
+var modalTitle=document.getElementById('modalTitle');
+var modalDesc=document.getElementById('modalDesc');
+var modalClose=document.getElementById('modalClose');
+Array.prototype.forEach.call(document.querySelectorAll('.producto img'),function(img){
+  img.addEventListener('click',function(){
+    var title=img.parentElement.querySelector('p').textContent;
+    modalImg.src=img.src;
+    modalTitle.textContent=title;
+    modalDesc.textContent='Sudadera cómoda con materiales suaves.';
+    modal.style.display='flex';
+  });
+});
+modalClose.addEventListener('click',function(){modal.style.display='none';});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none';});
+</script>
+<footer class="footer">
+  <div class="social">
+    <a class="social-link" href="https://wa.me/51967226861" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+</body>
+</html>

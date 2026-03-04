@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suspiros</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(to bottom, #fde2e4, #ffffff);
+    overflow-x: hidden;
+    position: relative;
+}
+h1 {
+    text-align: center;
+    color: #ef4444;
+    padding: 20px;
+    font-size: 32px;
+    position: relative;
+    z-index: 1;
+}
+.producto {
+    display: inline-block;
+    margin: 20px;
+    text-align: center;
+    background: rgba(255,255,255,0.96);
+    padding: 20px;
+    border-radius: 22px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+    transition: 0.3s;
+    position: relative;
+    z-index: 1;
+}
+.producto:hover { transform: translateY(-8px) scale(1.02); }
+.producto img {
+    width: 220px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+select, input {
+    width: 160px;
+    padding: 8px;
+    margin: 10px 0;
+    text-align: center;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+button {
+    padding: 9px 16px;
+    background: linear-gradient(45deg, #ef4444, #fb7185);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.25s;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+button:hover { transform: scale(1.05); }
+header {
+    padding: 14px 16px;
+    background: linear-gradient(90deg, #1f2937, #111827);
+    color: #fff;
+    box-shadow: 0 8px 24px rgba(0,0,0,.18);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+.brand {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 8px;
+}
+.brand-left { justify-self: start; }
+.brand-center { justify-self: center; }
+.brand-right { justify-self: end; }
+.sub-brand {
+    font-size: 32px;
+    font-weight: 600;
+    color: #d1d5db;
+}
+.toolbar {
+    max-width: 1000px;
+    margin: 10px auto 6px;
+    padding: 0 12px 10px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.btn {
+    padding: 10px 18px;
+    border-radius: 9999px;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    color: #111827;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: none;
+    flex: 0 0 auto;
+    font-size: 15px;
+}
+.logo {
+    width: 120px;
+    height: 120px;
+    display: block;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    box-shadow: 0 4px 10px rgba(0,0,0,.18);
+}
+.footer {
+    margin-top: 18px;
+    background: #111827;
+    color: #ffffff;
+    text-align: center;
+    padding: 16px;
+}
+.social {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.social-link {
+    color: #ffffff;
+    text-decoration: none;
+    border: 1px solid #374151;
+    border-radius: 9999px;
+    padding: 8px 12px;
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-left"><img id="brand-logo" class="logo" src="logo/logo.jpg" alt="Logo" onerror="this.style.display='none';"></div>
+    <div class="brand-center sub-brand">Solo Chiclayo</div>
+    <div class="brand-right"></div>
+  </div>
+</header>
+<div class="toolbar">
+  <a class="btn" href="index.html?cat=todos">Todos</a>
+  <a class="btn" href="index.html?cat=marcianos">Marcianos</a>
+  <a class="btn" href="index.html?cat=postres">Postres</a>
+  <a class="btn" href="index.html?cat=pulseras">Pulseras</a>
+  <a class="btn" href="index.html?cat=sudaderas">Sudaderas</a>
+  <a class="btn" href="index.html?cat=gelatinas">Gelatinas</a>
+  <a class="btn" href="index.html?cat=chocotejas">Chocotejas</a>
+  <a class="btn" href="index.html?cat=suspiros">Suspiros</a>
+</div>
+<div id="modal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:50;">
+  <div style="background:#fff;border-radius:16px;box-shadow:0 20px 40px rgba(0,0,0,.25);max-width:720px;width:90%;max-height:80vh;overflow:auto;position:relative;">
+    <button id="modalClose" style="position:absolute;top:10px;right:12px;width:34px;height:34px;border:1px solid #e5e7eb;border-radius:9999px;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;font-size:18px;line-height:34px;color:#111827;font-weight:700;text-align:center;z-index:2;">×</button>
+    <img id="modalImg" src="" style="width:100%;display:block;max-height:55vh;object-fit:contain;background:#f3f4f6;">
+    <div style="padding:14px 16px 18px;">
+      <div id="modalTitle" style="font-size:18px;font-weight:700;margin-bottom:6px;"></div>
+      <div id="modalDesc" style="font-size:14px;color:#4b5563;"></div>
+    </div>
+  </div>
+</div>
+<h1>Suspiros</h1>
+<div class="producto">
+    <img src="suspiros/suspiro.jpg" alt="Suspiros" id="imgSuspiros">
+    <p><strong>Suspiros surtidos</strong></p>
+    <select id="color">
+        <option value="Rosa">Rosa</option>
+        <option value="Verde">Verde</option>
+        <option value="Amarillo">Amarillo</option>
+        <option value="Azul">Azul</option>
+        <option value="Blanco">Blanco</option>
+    </select>
+    <input type="number" id="cantidad" placeholder="Mínimo 20" min="20">
+    <button onclick="enviarPedido()">Pedir</button>
+</div>
+<script>
+function enviarPedido() {
+    var color = document.getElementById('color').value;
+    var cantidad = parseInt(document.getElementById('cantidad').value);
+    if (isNaN(cantidad) || cantidad < 20) {
+        alert("El pedido mínimo es 20 unidades de suspiros");
+        return;
+    }
+    var mensaje = "Hola quiero pedir " + cantidad + " suspiros color " + color;
+    var url = "https://wa.me/51967226861?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+var modal=document.getElementById('modal');
+var modalImg=document.getElementById('modalImg');
+var modalTitle=document.getElementById('modalTitle');
+var modalDesc=document.getElementById('modalDesc');
+var modalClose=document.getElementById('modalClose');
+document.getElementById('imgSuspiros').addEventListener('click',function(){
+  modalImg.src=this.src;
+  modalTitle.textContent='Suspiros surtidos';
+  modalDesc.textContent='Dulces merengues en colores variados.';
+  modal.style.display='flex';
+});
+modalClose.addEventListener('click',function(){modal.style.display='none';});
+modal.addEventListener('click',function(e){if(e.target===modal)modal.style.display='none';});
+</script>
+<footer class="footer">
+  <div class="social">
+    <a class="social-link" href="https://wa.me/51967226861" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">Facebook</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a class="social-link" href="#" target="_blank" rel="noopener">TikTok</a>
+  </div>
+</footer>
+</body>
+</html>
